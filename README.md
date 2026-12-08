@@ -13,9 +13,12 @@ python3 -m service --db state/demo.sqlite3 audit
 python3 -m service --db state/demo.sqlite3 snapshot state/demo-backup.sqlite3
 python3 -m service inspect-snapshot state/demo-backup.sqlite3
 python3 -m service --db state/live.sqlite3 serve
+# 离线班组六条路线批次交接（v4 设备结果对 v5 新封闭/来源告警）
+python3 -m service --db state/handoff.sqlite3 demo --scenario fixtures/offline-handoff.json
+python3 -m service --db state/handoff.sqlite3 read-handoff --json '{"batch":"crew-a-return-20261208"}'
 ```
 
-使用 Python 3.11.2。已有 pytest 的环境也可以运行 `pytest -q`。`demo` 读取 `fixtures/demo.json` 并校验每一步的响应。首次演示使用新的 SQLite 路径，下一次完整演示可换一个路径。每个业务动作都是 CLI 子命令，可用 `--input` 接收 JSON 文件或标准输入。`snapshot` 如遇同名目标会返回结构化冲突，`inspect-snapshot --sha256` 可核对预期摘要。
+使用 Python 3.11.2。已有 pytest 的环境也可以运行 `pytest -q`。`demo` 读取 `fixtures/demo.json` 并校验每一步的响应。首次演示使用新的 SQLite 路径，下一次完整演示可换一个路径。每个业务动作都是 CLI 子命令，可用 `--input` 接收 JSON 文件或标准输入。`snapshot` 如遇同名目标会返回结构化冲突，`inspect-snapshot --sha256` 可核对预期摘要。离线批次交接的清单契约、幂等与复检状态机见[离线批次交接说明](docs/HANDOFF.md)。
 
 ## 容器运行
 
@@ -47,11 +50,13 @@ service/             业务服务包
     postings.py        Build structured posting keys incrementally from admitted evidence mutations.
     semantics.py       Check topological access effects of cemetery work boundaries on route segments.
     withdrawals.py     Maintain corrective incident overlays separately from immutable releases.
+    handoff.py         Offline crew batch handoff: release/recheck lists, idempotent upload, sticky recheck.
+    batch.py           Alias entry point for the handoff batch domain.
     workflow.py        Wire publication, operator review and online evidence retrieval.
-tests/               领域规则、持久化、HTTP 与 CLI 的回归测试
-fixtures/            演示步骤及可复用业务示例输入
+tests/               领域规则、持久化、HTTP 与 CLI 的回归测试（含 test_handoff.py）
+fixtures/            演示步骤及可复用业务示例输入（含 offline-handoff.json 六路线交接场景）
 docs/                API、运维与业务操作步骤
-examples/            可执行的 HTTP 请求样例
+examples/            可执行的 HTTP 请求样例与批次载荷样例
 Dockerfile           Python 3.11.2 slim 镜像构建
 compose.yaml         本机 API 服务、健康检查和 SQLite 命名卷
 requirements.txt     依赖清单
@@ -63,4 +68,5 @@ Makefile             test、demo 和 run 快捷命令
 
 - [HTTP 接口](docs/API.md)与[HTTP 示例请求](examples/actions.http)
 - [端到端演示](docs/SCENARIO.md)
+- [离线批次交接](docs/HANDOFF.md)（六路线 v4→v5 场景，[批次载荷样例](examples/offline-batch-crew-a.json)）
 - [备份与恢复](docs/OPERATIONS.md)

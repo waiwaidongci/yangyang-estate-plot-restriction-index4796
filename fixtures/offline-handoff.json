@@ -1,0 +1,370 @@
+[
+  {
+    "action": "stage-plot-survey",
+    "data": {
+      "packet": "six-base-v1",
+      "source": "Cedar six-route offline baseline map V1",
+      "entries": [
+        {"id": "band-r1", "plot": "cedar-six", "mode": "restricted", "order": "Route band R1",
+         "polygon": [[0, 0], [60, 0], [60, 20], [0, 20]]},
+        {"id": "lane-r1", "plot": "cedar-six", "mode": "corridor", "corrects": "band-r1", "order": "R1 exception lane",
+         "polygon": [[0, 8], [60, 8], [60, 12], [0, 12]]},
+        {"id": "band-r3", "plot": "cedar-six", "mode": "restricted", "order": "Route band R3",
+         "polygon": [[0, 20], [60, 20], [60, 40], [0, 40]]},
+        {"id": "lane-r3", "plot": "cedar-six", "mode": "corridor", "corrects": "band-r3", "order": "R3 exception lane",
+         "polygon": [[0, 28], [60, 28], [60, 32], [0, 32]]},
+        {"id": "band-r4", "plot": "cedar-six", "mode": "restricted", "order": "Route band R4",
+         "polygon": [[0, 40], [60, 40], [60, 60], [0, 60]]},
+        {"id": "lane-r4", "plot": "cedar-six", "mode": "corridor", "corrects": "band-r4", "order": "R4 exception lane",
+         "polygon": [[0, 48], [60, 48], [60, 52], [0, 52]]},
+        {"id": "band-r5", "plot": "cedar-six", "mode": "restricted", "order": "Route band R5",
+         "polygon": [[0, 60], [60, 60], [60, 80], [0, 80]]},
+        {"id": "lane-r5", "plot": "cedar-six", "mode": "corridor", "corrects": "band-r5", "order": "R5 exception lane",
+         "polygon": [[0, 68], [60, 68], [60, 72], [0, 72]]},
+        {"id": "band-r6", "plot": "cedar-six", "mode": "restricted", "order": "Route band R6",
+         "polygon": [[0, 80], [60, 80], [60, 100], [0, 100]]},
+        {"id": "lane-r6", "plot": "cedar-six", "mode": "corridor", "corrects": "band-r6", "order": "R6 exception lane",
+         "polygon": [[0, 88], [60, 88], [60, 92], [0, 92]]}
+      ]
+    },
+    "expect": {"packet": "six-base-v1", "accepted": 10, "rejected": 0}
+  },
+  {
+    "action": "publish-plot-map",
+    "data": {"packet": "six-base-v1", "expected_version": 0},
+    "expect": {"version": 1, "record_count": 10}
+  },
+  {
+    "action": "stage-plot-survey",
+    "data": {
+      "packet": "pack-v2",
+      "source": "Administrative seal V2",
+      "entries": [
+        {"id": "marker-v2", "plot": "cedar-six", "mode": "restricted", "order": "Seal marker",
+         "polygon": [[202, 202], [204, 202], [204, 204], [202, 204]]}
+      ]
+    },
+    "expect": {"packet": "pack-v2", "accepted": 1, "rejected": 0}
+  },
+  {
+    "action": "publish-plot-map",
+    "data": {"packet": "pack-v2", "expected_version": 1},
+    "expect": {"version": 2}
+  },
+  {
+    "action": "stage-plot-survey",
+    "data": {
+      "packet": "pack-v3",
+      "source": "Administrative seal V3",
+      "entries": [
+        {"id": "marker-v3", "plot": "cedar-six", "mode": "restricted", "order": "Seal marker",
+         "polygon": [[203, 203], [205, 203], [205, 205], [203, 205]]}
+      ]
+    },
+    "expect": {"packet": "pack-v3", "accepted": 1, "rejected": 0}
+  },
+  {
+    "action": "publish-plot-map",
+    "data": {"packet": "pack-v3", "expected_version": 2},
+    "expect": {"version": 3}
+  },
+  {
+    "action": "stage-plot-survey",
+    "data": {
+      "packet": "pack-v4",
+      "source": "Device baseline map V4 seal",
+      "entries": [
+        {"id": "baseline-seal-v4", "plot": "cedar-six", "mode": "restricted", "order": "V4 baseline",
+         "polygon": [[204, 204], [206, 204], [206, 206], [204, 206]]}
+      ]
+    },
+    "expect": {"packet": "pack-v4", "accepted": 1, "rejected": 0}
+  },
+  {
+    "action": "publish-plot-map",
+    "data": {"packet": "pack-v4", "expected_version": 3},
+    "expect": {"version": 4}
+  },
+  {
+    "action": "stage-plot-survey",
+    "data": {
+      "packet": "closures-v5",
+      "source": "New closure map V5 after crew return",
+      "entries": [
+        {"id": "closure-r4", "plot": "cedar-six", "mode": "closed", "order": "New closure over route-04",
+         "polygon": [[20, 46], [40, 46], [40, 54], [20, 54]]},
+        {"id": "closure-r5", "plot": "cedar-six", "mode": "closed", "order": "New closure over route-05",
+         "polygon": [[20, 66], [40, 66], [40, 74], [20, 74]]}
+      ]
+    },
+    "expect": {"packet": "closures-v5", "accepted": 2, "rejected": 0}
+  },
+  {
+    "action": "publish-plot-map",
+    "data": {"packet": "closures-v5", "expected_version": 4},
+    "expect": {"version": 5}
+  },
+  {
+    "action": "flag-evidence",
+    "data": {
+      "incident": "source-warning-r6",
+      "record": "band-r6",
+      "effect": "warn",
+      "cause": "Source polygon wording discrepancy on route-06 band",
+      "expected_incident_sequence": 0
+    },
+    "expect": {"incident": "source-warning-r6", "sequence": 1, "effect": "warn"}
+  },
+  {
+    "action": "submit-offline-batch",
+    "data": {
+      "batch": "crew-a-return-20261208",
+      "crew": "雪松庭院一班",
+      "device": "field-tab-07",
+      "items": [
+        {"item": "route-01", "version": 4, "outcome": "field_route_clear",
+         "query": {"plot": "cedar-six", "route": [[5, 10], [55, 10]]}},
+        {"item": "route-02", "version": 4, "outcome": "field_route_clear",
+         "query": {"plot": "cedar-six", "route": [[100, 10], [100, 50]]}},
+        {"item": "route-03", "version": 4, "outcome": "field_route_clear",
+         "query": {"plot": "cedar-six", "route": [[10, 30], [50, 30]]}},
+        {"item": "route-04", "version": 4, "outcome": "field_route_clear",
+         "query": {"plot": "cedar-six", "route": [[10, 50], [50, 50]]}},
+        {"item": "route-05", "version": 4, "outcome": "field_route_clear",
+         "query": {"plot": "cedar-six", "route": [[10, 70], [50, 70]]}},
+        {"item": "route-06", "version": 4, "outcome": "field_route_clear",
+         "query": {"plot": "cedar-six", "route": [[10, 90], [50, 90]]}},
+        {"item": "route-03", "version": 4, "outcome": "field_route_clear",
+         "query": {"plot": "cedar-six", "route": [[10, 30], [50, 30]]}}
+      ]
+    },
+    "expect": {
+      "created": true,
+      "status": "awaiting_recheck",
+      "synced_version": 5,
+      "incident_sequence": 1,
+      "release_keys": ["route-01", "route-02", "route-03"],
+      "recheck_keys": ["route-04", "route-05", "route-06"],
+      "blocked_keys": [],
+      "counts": {
+        "entries": 7,
+        "items": 6,
+        "duplicates": 1,
+        "released_at_handoff": 3,
+        "pending_recheck": 3,
+        "recheck_cleared": 0,
+        "recheck_blocked": 0,
+        "release_total": 3
+      }
+    }
+  },
+  {
+    "action": "submit-offline-batch",
+    "data": {
+      "batch": "crew-a-return-20261208",
+      "crew": "雪松庭院一班",
+      "device": "field-tab-07",
+      "items": [
+        {"item": "route-01", "version": 4, "outcome": "field_route_clear",
+         "query": {"plot": "cedar-six", "route": [[5, 10], [55, 10]]}},
+        {"item": "route-02", "version": 4, "outcome": "field_route_clear",
+         "query": {"plot": "cedar-six", "route": [[100, 10], [100, 50]]}},
+        {"item": "route-03", "version": 4, "outcome": "field_route_clear",
+         "query": {"plot": "cedar-six", "route": [[10, 30], [50, 30]]}},
+        {"item": "route-04", "version": 4, "outcome": "field_route_clear",
+         "query": {"plot": "cedar-six", "route": [[10, 50], [50, 50]]}},
+        {"item": "route-05", "version": 4, "outcome": "field_route_clear",
+         "query": {"plot": "cedar-six", "route": [[10, 70], [50, 70]]}},
+        {"item": "route-06", "version": 4, "outcome": "field_route_clear",
+         "query": {"plot": "cedar-six", "route": [[10, 90], [50, 90]]}},
+        {"item": "route-03", "version": 4, "outcome": "field_route_clear",
+         "query": {"plot": "cedar-six", "route": [[10, 30], [50, 30]]}}
+      ]
+    },
+    "expect": {"created": false, "status": "awaiting_recheck",
+      "release_keys": ["route-01", "route-02", "route-03"],
+      "recheck_keys": ["route-04", "route-05", "route-06"]}
+  },
+  {
+    "action": "submit-offline-batch",
+    "data": {
+      "batch": "crew-a-return-20261208",
+      "crew": "different crew",
+      "device": "field-tab-07",
+      "items": [
+        {"item": "route-01", "version": 4, "outcome": "field_route_clear",
+         "query": {"plot": "cedar-six", "route": [[5, 10], [55, 10]]}}
+      ]
+    },
+    "error": 409
+  },
+  {
+    "action": "handoff-manifest",
+    "data": {"batch_id": "crew-a-return-20261208"},
+    "expect": {"status": "awaiting_recheck",
+      "release_keys": ["route-01", "route-02", "route-03"],
+      "recheck_keys": ["route-04", "route-05", "route-06"]}
+  },
+  {
+    "action": "read-handoff",
+    "data": {"batch": "no-such-batch"},
+    "error": 404
+  },
+  {
+    "action": "clear-evidence",
+    "data": {
+      "incident": "source-warning-r6",
+      "cause": "Source team corrected the route-06 band wording",
+      "expected_incident_sequence": 1
+    },
+    "expect": {"incident": "source-warning-r6", "incident_sequence": 2}
+  },
+  {
+    "action": "complete-handoff-recheck",
+    "data": {
+      "batch": "crew-a-return-20261208",
+      "item": "route-06",
+      "operator": "recheck-lead",
+      "note": "Warning resolved with the source team and route re-walked",
+      "verdict": "confirmed",
+      "expected_version": 5,
+      "expected_incident_sequence": 2
+    },
+    "expect": {"verdict": "cleared", "recheck_state": "completed", "state": "recheck_cleared",
+      "batch_status": "awaiting_recheck",
+      "pending_keys": ["route-04", "route-05"],
+      "release_keys": ["route-01", "route-02", "route-03", "route-06"]}
+  },
+  {
+    "action": "complete-recheck",
+    "data": {
+      "batch": "crew-a-return-20261208",
+      "item": "route-04",
+      "operator": "recheck-lead",
+      "note": "New closure fence and signage confirmed on site",
+      "verdict": "blocked"
+    },
+    "expect": {"verdict": "blocked", "state": "recheck_blocked",
+      "batch_status": "awaiting_recheck",
+      "pending_keys": ["route-05"],
+      "blocked_keys": ["route-04"],
+      "release_keys": ["route-01", "route-02", "route-03", "route-06"]}
+  },
+  {
+    "action": "recheck-handoff-item",
+    "data": {
+      "batch": "crew-a-return-20261208",
+      "item_key": "route-05",
+      "operator": "recheck-lead",
+      "note": "New closure fence and signage confirmed on site",
+      "verdict": "closed"
+    },
+    "expect": {"verdict": "blocked", "state": "recheck_blocked",
+      "batch_status": "complete",
+      "pending_keys": [],
+      "blocked_keys": ["route-04", "route-05"]}
+  },
+  {
+    "action": "complete-handoff-recheck",
+    "data": {
+      "batch": "crew-a-return-20261208",
+      "item": "route-06",
+      "operator": "recheck-lead",
+      "note": "Warning resolved with the source team and route re-walked",
+      "verdict": "confirmed",
+      "expected_version": 5,
+      "expected_incident_sequence": 2
+    },
+    "expect": {"replayed": true, "ordinal": 1, "verdict": "cleared"}
+  },
+  {
+    "action": "complete-handoff-recheck",
+    "data": {
+      "batch": "crew-a-return-20261208",
+      "item": "route-06",
+      "operator": "another-lead",
+      "note": "A different conflicting completion",
+      "verdict": "blocked"
+    },
+    "error": 409
+  },
+  {
+    "action": "complete-handoff-recheck",
+    "data": {
+      "batch": "crew-a-return-20261208",
+      "item": "route-01",
+      "operator": "recheck-lead",
+      "note": "Released at handoff, must not open a recheck",
+      "verdict": "cleared"
+    },
+    "error": 409
+  },
+  {
+    "action": "complete-handoff-recheck",
+    "data": {
+      "batch": "crew-a-return-20261208",
+      "item": "route-99",
+      "operator": "recheck-lead",
+      "note": "Unknown item",
+      "verdict": "cleared"
+    },
+    "error": 404
+  },
+  {
+    "action": "submit-offline-batch",
+    "data": {
+      "batch": "crew-a-return-20261208",
+      "crew": "雪松庭院一班",
+      "device": "field-tab-07",
+      "items": [
+        {"item": "route-01", "version": 4, "outcome": "field_route_clear",
+         "query": {"plot": "cedar-six", "route": [[5, 10], [55, 10]]}},
+        {"item": "route-02", "version": 4, "outcome": "field_route_clear",
+         "query": {"plot": "cedar-six", "route": [[100, 10], [100, 50]]}},
+        {"item": "route-03", "version": 4, "outcome": "field_route_clear",
+         "query": {"plot": "cedar-six", "route": [[10, 30], [50, 30]]}},
+        {"item": "route-04", "version": 4, "outcome": "field_route_clear",
+         "query": {"plot": "cedar-six", "route": [[10, 50], [50, 50]]}},
+        {"item": "route-05", "version": 4, "outcome": "field_route_clear",
+         "query": {"plot": "cedar-six", "route": [[10, 70], [50, 70]]}},
+        {"item": "route-06", "version": 4, "outcome": "field_route_clear",
+         "query": {"plot": "cedar-six", "route": [[10, 90], [50, 90]]}},
+        {"item": "route-03", "version": 4, "outcome": "field_route_clear",
+         "query": {"plot": "cedar-six", "route": [[10, 30], [50, 30]]}}
+      ]
+    },
+    "expect": {"created": false, "status": "complete",
+      "release_keys": ["route-01", "route-02", "route-03", "route-06"],
+      "recheck_keys": [],
+      "blocked_keys": ["route-04", "route-05"],
+      "counts": {
+        "entries": 7,
+        "items": 6,
+        "duplicates": 1,
+        "released_at_handoff": 3,
+        "pending_recheck": 0,
+        "recheck_cleared": 1,
+        "recheck_blocked": 2,
+        "release_total": 4
+      }
+    }
+  },
+  {
+    "action": "read-handoff",
+    "data": {"batch": "crew-a-return-20261208"},
+    "expect": {"status": "complete",
+      "release_keys": ["route-01", "route-02", "route-03", "route-06"],
+      "recheck_keys": [],
+      "blocked_keys": ["route-04", "route-05"]}
+  },
+  {
+    "action": "list-handoffs",
+    "data": {},
+    "expect": {"next_before": null}
+  },
+  {
+    "action": "handoff-recheck-queue",
+    "data": {},
+    "expect": {"pending": [], "items": [], "next_before": null}
+  }
+]

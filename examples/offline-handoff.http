@@ -1,0 +1,84 @@
+@base = http://127.0.0.1:19804
+
+# 离线批次交接 HTTP 示例。
+# 先准备 v1..v5 六路线世界（CLI 与 HTTP 共享同一个 SQLite）：
+#   python3 -m service --db state/handoff.sqlite3 demo --scenario fixtures/offline-handoff.json
+#   SEARCH_DB=state/handoff.sqlite3 docker compose ... 或直接：
+#   python3 -m service --db state/handoff.sqlite3 serve --port 19804
+# 完整的七条目批次载荷见 examples/offline-batch-crew-a.json。
+
+GET {{base}}/health
+
+###
+
+# 交接动作已在动作发现列表中（规范名与别名均可路由）
+GET {{base}}/v1/actions
+
+###
+
+# 1. 提交一个离线批次：一次返回 release_list 与 recheck_list。
+#    相同 batch 重试返回 created=false 且不产生重复行；
+#    同批内重复路线按查询指纹折叠，duplicates 留痕。
+POST {{base}}/v1/actions/submit-offline-batch
+Content-Type: application/json
+
+{
+  "batch": "http-smoke-batch",
+  "crew": "雪松庭院一班",
+  "device": "field-tab-07",
+  "items": [
+    {
+      "item": "route-01",
+      "version": 4,
+      "outcome": "field_route_clear",
+      "query": {"plot": "cedar-six", "route": [[5, 10], [55, 10]]}
+    },
+    {
+      "item": "route-04",
+      "version": 4,
+      "outcome": "field_route_clear",
+      "query": {"plot": "cedar-six", "route": [[10, 50], [50, 50]]}
+    }
+  ]
+}
+
+###
+
+# 2. 回读可审计清单（重启/换进程后内容一致；原版次 version=4 与原结论保留）
+POST {{base}}/v1/actions/read-handoff
+Content-Type: application/json
+
+{"batch": "crew-a-return-20261208"}
+
+###
+
+# 3. 登记一条待复检条目的终态复检。
+#    verdict=cleared 后条目进入 release_list；verdict=blocked 进入 blocked_list。
+#    完成是单向的：相同请求重试 replayed=true；不同结论返回 409
+#    recheck_already_completed，条目不会退回 recheck_list。
+POST {{base}}/v1/actions/complete-handoff-recheck
+Content-Type: application/json
+
+{
+  "batch": "http-smoke-batch",
+  "item": "route-04",
+  "operator": "recheck-lead",
+  "note": "New closure fence confirmed on site",
+  "verdict": "blocked"
+}
+
+###
+
+# 4. 批次索引（含 pending_count / completed_count）
+POST {{base}}/v1/actions/list-handoffs
+Content-Type: application/json
+
+{"limit": 25}
+
+###
+
+# 5. 跨批次待复检队列
+POST {{base}}/v1/actions/handoff-recheck-queue
+Content-Type: application/json
+
+{}

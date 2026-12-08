@@ -13,3 +13,15 @@ POST 请求使用 application/json 和固定 Content-Length，最多 256 KiB。�
 
 只有明确声明可重放的动作才使用 Idempotency-Key。业务读取始终重新读取状态或权限。
 审计接口只返回动作、时间和输入摘要。
+
+## 离线批次交接动作
+
+现场班组回场同步的离线批次交接由 `submit-offline-batch` 一次提交，返回同一份
+可回读清单（`release_list` 放行、`recheck_list` 待复检）；`read-handoff` 回读，
+`complete-handoff-recheck` 登记终态复检，`list-handoffs` 与
+`handoff-recheck-queue` 提供批次索引和跨批次待检队列。批次以 `batch` 为业务
+幂等键，同批重试不产生重复；条目内重复路线按查询指纹折叠；复检完成单向不可退回。
+完整字段契约、分类原因码与六路线演练见 [离线批次交接说明](HANDOFF.md)。
+其余动作名可通过 `GET /v1/actions` 或 `python3 -m service actions` 获取
+（交接动作另注册了 `submit-handoff-batch`、`handoff-manifest`、
+`complete-recheck` 等别名）。

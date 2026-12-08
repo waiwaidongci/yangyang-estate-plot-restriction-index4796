@@ -1,0 +1,133 @@
+{
+  "batch": "crew-a-return-20261208",
+  "crew": "雪松庭院一班",
+  "device": "field-tab-07",
+  "items": [
+    {
+      "item": "route-01",
+      "version": 4,
+      "outcome": "field_route_clear",
+      "query": {
+        "plot": "cedar-six",
+        "route": [
+          [
+            5,
+            10
+          ],
+          [
+            55,
+            10
+          ]
+        ]
+      }
+    },
+    {
+      "item": "route-02",
+      "version": 4,
+      "outcome": "field_route_clear",
+      "query": {
+        "plot": "cedar-six",
+        "route": [
+          [
+            100,
+            10
+          ],
+          [
+            100,
+            50
+          ]
+        ]
+      }
+    },
+    {
+      "item": "route-03",
+      "version": 4,
+      "outcome": "field_route_clear",
+      "query": {
+        "plot": "cedar-six",
+        "route": [
+          [
+            10,
+            30
+          ],
+          [
+            50,
+            30
+          ]
+        ]
+      }
+    },
+    {
+      "item": "route-04",
+      "version": 4,
+      "outcome": "field_route_clear",
+      "query": {
+        "plot": "cedar-six",
+        "route": [
+          [
+            10,
+            50
+          ],
+          [
+            50,
+            50
+          ]
+        ]
+      }
+    },
+    {
+      "item": "route-05",
+      "version": 4,
+      "outcome": "field_route_clear",
+      "query": {
+        "plot": "cedar-six",
+        "route": [
+          [
+            10,
+            70
+          ],
+          [
+            50,
+            70
+          ]
+        ]
+      }
+    },
+    {
+      "item": "route-06",
+      "version": 4,
+      "outcome": "field_route_clear",
+      "query": {
+        "plot": "cedar-six",
+        "route": [
+          [
+            10,
+            90
+          ],
+          [
+            50,
+            90
+          ]
+        ]
+      }
+    },
+    {
+      "item": "route-03",
+      "version": 4,
+      "outcome": "field_route_clear",
+      "query": {
+        "plot": "cedar-six",
+        "route": [
+          [
+            10,
+            30
+          ],
+          [
+            50,
+            30
+          ]
+        ]
+      }
+    }
+  ]
+}
